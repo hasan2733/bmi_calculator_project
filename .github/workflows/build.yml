@@ -1,0 +1,42 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Tkinter and PyInstaller
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk
+          pip install pyinstaller
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Build downloadable app
+        run: pyinstaller --onefile --name bmi-calculator Bmicalculator.py
+      - name: Package
+        run: |
+          mkdir -p package
+          cp dist/bmi-calculator package/
+          cp README.md LICENSE package/
+          cd package && zip -r ../bmi-calculator-linux.zip .
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-demo
+          name: BMI Calculator — downloadable demo
+          body: |
+            Ready-to-run Linux build. Unzip and run `./bmi-calculator`.
+            Built automatically from the latest `main`.
+          files: bmi-calculator-linux.zip
