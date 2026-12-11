@@ -1,109 +1,78 @@
-# 🧮 BMI Calculator Project
+<p align="center"><img src="docs/banner.svg" alt="BMI Calculator banner" width="100%"></p>
 
-A simple and beginner-friendly **BMI (Body Mass Index) Calculator** application developed as a **first project in 1st Year, 1st Semester**. This project helps users calculate and understand their BMI to promote health awareness and a healthy lifestyle.
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-8B5CF6">
+  <img alt="GUI" src="https://img.shields.io/badge/GUI-Tkinter-241743">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-unittest-34D399">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
+</p>
 
----
+# BMI Calculator
 
-## 📘 Project Objective
+A polished desktop **Body Mass Index** calculator built with Python and Tkinter — Abid Hasan's very first project (1st year, 1st semester), upgraded to a premium, tested, downloadable app while keeping its original kg + inches flow.
 
-The objective of the **BMI Calculator** is to provide users with a **simple, intuitive, and accurate tool** to calculate and track their Body Mass Index (BMI).
+<p align="center"><img src="images/ai-generated-bmi-calculator-illustration.svg" alt="AI-generated illustration of the BMI Calculator" width="560"></p>
+<p align="center"><em>AI-generated illustration — not a real screenshot.</em></p>
 
-This project aims to:
+## Download
 
-* Promote awareness of personal health
-* Help users understand their physical fitness level
-* Encourage healthy lifestyle choices
+Grab the ready-to-run Linux build from the **[latest-demo release](https://github.com/hasan2733/bmi_calculator_project/releases/tag/latest-demo)**, unzip it, and run `./bmi-calculator`. No Python install needed.
 
-As a beginner-level academic project, it focuses on **basic logic building, user input handling, and clean interface design**.
+## Features
 
----
+- **Flexible units** — weight in kg or lb; height in inches, centimetres, or metres
+- **Instant result** — BMI value, WHO category, and a colour-coded gauge with a marker
+- **Healthy weight range** for your height, shown with every result
+- **Friendly validation** — clear messages for empty, non-numeric, negative, or unrealistic input (including the classic cm-typed-as-inches mistake)
+- **Keyboard friendly** — press Enter to calculate
+- **Tested core** — all maths lives in `bmi_core.py` with unit tests; the GUI is a thin shell
 
-## 🚀 Features (Functional Requirements)
-
-### 1️⃣ User Input
-
-* Users can input:
-
-  * **Weight in kilograms (kg)**
-  * **Height in inches**
-
-### 2️⃣ BMI Calculation
-
-The application calculates BMI using the standard formula:
+## How it works
 
 ```text
-BMI = weight (kg) / (height (inch) × 0.0254)²
+BMI = weight (kg) / height (m)^2        height (m) = height (in) x 0.0254
 ```
 
-### 3️⃣ BMI Classification
+| BMI range | Category |
+| --- | --- |
+| Below 18.5 | Underweight |
+| 18.5 – 24.9 | Normal weight |
+| 25.0 – 29.9 | Overweight |
+| 30.0 – 34.9 | Obesity class I |
+| 35.0 – 39.9 | Obesity class II |
+| 40.0 and above | Obesity class III |
 
-Based on the calculated BMI, the application classifies the result into standard health categories:
+> BMI is a screening guide for adults, not a diagnosis and not medical advice.
 
-| BMI Range    | Category          |
-| ------------ | ----------------- |
-| Below 18.5   | Underweight       |
-| 18.5 – 24.9  | Normal Weight     |
-| 25 – 29.9    | Overweight        |
-| 30 – 34.9    | Obesity Class I   |
-| 35 – 39.9    | Obesity Class II  |
-| 40 and above | Obesity Class III |
+## Run from source
 
-### 4️⃣ User-Friendly Interface
+Requires Python 3.10+ with Tkinter (bundled on Windows/macOS; on Debian/Ubuntu: `sudo apt install python3-tk`).
 
-* Simple and clean layout
-* Easy navigation
-* Clear output display
-* Beginner-friendly design
+```bash
+git clone https://github.com/hasan2733/bmi_calculator_project.git
+cd bmi_calculator_project
+python Bmicalculator.py
+```
 
----
+Run the tests:
 
-## 🧠 Technologies Used
+```bash
+python -m unittest discover -s tests -v
+```
 
-* Programming Language: **Python**
-* IDE: **PyCharm**
-* GUI Library: **Tkinter**
+## Project structure
 
----
+```text
+Bmicalculator.py    Tkinter interface (entry point)
+bmi_core.py         Pure BMI logic: unit conversion, categories, validation
+tests/              Unit tests for the core logic
+docs/banner.svg     README banner
+images/             AI-generated showcase illustration (labelled)
+```
 
-## 🧪 How It Works
+## Author
 
-1. User enters height (in inches) and weight (in kg)
-2. Application converts height from inches to meters
-3. BMI is calculated using the standard formula
-4. Result is displayed along with BMI category
+**Abid Hasan** — CSE, Southeast University
+[Portfolio](https://abidhasan27.me) · [GitHub](https://github.com/hasan2733) · [LinkedIn](https://www.linkedin.com/in/abid-hasan-592083282)
 
----
-
-## 🎓 Academic Relevance
-
-* First project of **1st Year, 1st Semester**
-* Helps understand:
-
-  * Variables and data types
-  * User input and output
-  * Mathematical calculations
-  * Conditional statements
-  * Basic UI/UX concepts
-
----
-
-## ✅ Conclusion
-
-The **BMI Calculator Application** addresses a fundamental need for individuals to monitor and understand their Body Mass Index, which is a key indicator of overall health.
-
-With its **accurate calculations** and **user-friendly interface**, this project empowers users to make informed decisions about their well-being.
-
-This project not only fulfills academic requirements but also contributes positively to **health awareness**, making it a meaningful and practical beginner project.
-
----
-
-## 👨‍💻 Author
-
-**Abid Hasan**
-🎓 1st Year CSE Student (at the time of development)
-🏫 Southeast University
-💡 Learning Java and building foundations in programming
-
----
-
-⭐ *This is my very first project — feedback and suggestions are always welcome!*
+⭐ This was my very first project — feedback and suggestions are always welcome!
